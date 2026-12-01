@@ -11,10 +11,8 @@ async function dbConnect() {
   console.log(`Connecting to ${process.env.NODE_ENV} database...`)
   return mongoose
     .connect(process.env.MONGO_URL, {
-      // useNewUrlParser: true,
-      // useUnifiedTopology: true,
-      // useFindAndModify: false,
-      // useCreateIndex: true,
+      // Identifies this client in MongoDB logs, currentOp and Atlas metrics.
+      appName: 'cjl-discord-bot',
     })
     .then(() => {
       console.log('Connected to the database.')

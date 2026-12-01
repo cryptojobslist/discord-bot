@@ -1,6 +1,6 @@
 import * as Sentry from '@sentry/node';
 import { REST } from '@discordjs/rest';
-import { Routes } from 'discord-api-types/v9';
+import { Routes } from 'discord-api-types/v10';
 import { Client, Guild } from 'discord.js';
 import GuildModel from '../models/Guild';
 
@@ -58,7 +58,7 @@ async function recordMigration(guildId: string, applicationId: string, outcome: 
 }
 
 function getRestClient(token: string) {
-  if (!rest) rest = new REST({ version: '9' }).setToken(token);
+  if (!rest) rest = new REST({ version: '10' }).setToken(token);
   return rest;
 }
 

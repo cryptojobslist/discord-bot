@@ -1,4 +1,4 @@
-import { MessageEmbed } from 'discord.js'
+import { EmbedBuilder } from 'discord.js'
 import { Job } from 'types'
 import _compact from 'lodash/compact'
 
@@ -28,7 +28,7 @@ export default function (job: Job) {
     return 'Remote'
   })()
 
-  const embed = new MessageEmbed()
+  const embed = new EmbedBuilder()
     .setColor('#0099ff')
     .setTitle(job.jobTitle)
     .setURL(job.canonicalURL + '?utm_source=discordbot&utm_medium=social')
@@ -53,7 +53,7 @@ export default function (job: Job) {
     })
 
   if (salaryRange(job)) {
-    embed.addField('Salary range:', salaryRange(job), true)
+    embed.addFields({ name: 'Salary range:', value: salaryRange(job), inline: true })
   }
 
   return embed

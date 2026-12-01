@@ -1,5 +1,5 @@
 import * as Sentry from '@sentry/node';
-import { Client as DiscordClient, Intents, TextChannel, Guild } from 'discord.js'
+import { Client as DiscordClient, Events, GatewayIntentBits, PermissionFlagsBits, TextChannel, Guild } from 'discord.js'
 import dbConnect from './components/database'
 import GuildModel from './models/Guild'
 import { HelpMessage } from './commands/help'
@@ -36,7 +36,7 @@ export default async function main() {
 
   await dbConnect
   try {
-    const bot = new DiscordClient({ intents: [Intents.FLAGS.GUILDS, Intents.FLAGS.GUILD_MESSAGES] })
+    const bot = new DiscordClient({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages] })
     let globalCommandsRegistered = false;
     AttachCommandHandler(bot);
     bot.on('error', err => {
@@ -48,7 +48,7 @@ export default async function main() {
       if (
         message.content.includes('set channel') &&
         message.mentions.users.has(process.env.BOT_ID as string) &&
-        message.member?.permissions.has('ADMINISTRATOR')
+        message.member?.permissions.has(PermissionFlagsBits.Administrator)
       ) {
         const guildId = message.guild?.id
         const channelId = message.content.includes('<#') ? message.content.split('<#')[1].replace('>', '') : false
@@ -74,7 +74,7 @@ export default async function main() {
       }
     })
 
-    bot.on('ready', async () => {
+    bot.once(Events.ClientReady, async () => {
       console.log(`Logged in as ${bot.user!.tag}!`)
       globalCommandsRegistered = false;
       try {

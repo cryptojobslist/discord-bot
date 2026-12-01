@@ -1,11 +1,11 @@
-import { Guild, GuildBasedChannel, NewsChannel, Permissions, TextChannel } from 'discord.js'
+import { ChannelType, Guild, GuildBasedChannel, NewsChannel, PermissionFlagsBits, TextChannel } from 'discord.js'
 
 export function canSendJobMessages(channel: GuildBasedChannel | null | undefined): channel is TextChannel | NewsChannel {
-  if (!channel || (channel.type !== 'GUILD_TEXT' && channel.type !== 'GUILD_NEWS')) return false
+  if (!channel || (channel.type !== ChannelType.GuildText && channel.type !== ChannelType.GuildAnnouncement)) return false
   const member = channel.guild.members.me
   return !!member && !!channel.permissionsFor(member)?.has([
-    Permissions.FLAGS.VIEW_CHANNEL,
-    Permissions.FLAGS.SEND_MESSAGES,
+    PermissionFlagsBits.ViewChannel,
+    PermissionFlagsBits.SendMessages,
   ])
 }
 

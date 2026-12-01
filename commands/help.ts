@@ -1,4 +1,4 @@
-import { Client, CommandInteraction, Message, Guild } from 'discord.js'
+import { Client, ChatInputCommandInteraction, Message, Guild } from 'discord.js'
 import GuildModel from '../models/Guild'
 import GetDefaultChannel from '../components/getDefaultChannel'
 
@@ -16,7 +16,7 @@ function getMessage(channelId: string) {
 export default {
   name: 'help',
   description: 'List all commands',
-  fn: async (interaction: CommandInteraction) => {
+  fn: async (interaction: ChatInputCommandInteraction) => {
     const guild = interaction.guild as Guild
     const guildConfig = await GuildModel.findOne({ id: guild!.id })
     const defaultChannel = GetDefaultChannel(guild)

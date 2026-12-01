@@ -16,7 +16,7 @@ async function sendToAvailableChannel(guild: Guild, message: string, configuredC
       await channel.send(message)
       return channel
     } catch (err) {
-      if (!(err instanceof DiscordAPIError) || ![10003, 50001, 50013].includes(err.code)) throw err
+      if (!(err instanceof DiscordAPIError) || ![10003, 50001, 50013].includes(Number(err.code))) throw err
       console.warn(`Cannot post in ${guild.name} (${guild.id}) Channel: ${channel.id}: Discord ${err.code}; trying another channel.`)
       return undefined
     }

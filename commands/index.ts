@@ -19,7 +19,7 @@ export function getCommandDefinitions() {
 
 export default function AttachCommandHandler(bot: Client) {
   bot.on('interactionCreate', async interaction => {
-    if (!interaction.isCommand()) return
+    if (!interaction.isChatInputCommand()) return
 
     try {
       const command = _find(commands, { name: interaction.commandName })

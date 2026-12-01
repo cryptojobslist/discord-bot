@@ -1,4 +1,4 @@
-import { CommandInteraction, Permissions } from 'discord.js'
+import { ChatInputCommandInteraction, PermissionFlagsBits } from 'discord.js'
 import * as Sentry from '@sentry/node';
 import GuildModel from '../models/Guild'
 
@@ -13,8 +13,8 @@ export default {
       type: 7, // Channel
     },
   ],
-  fn: async (interaction: CommandInteraction) => {
-    if (interaction.memberPermissions!.has([Permissions.FLAGS.ADMINISTRATOR])) {
+  fn: async (interaction: ChatInputCommandInteraction) => {
+    if (interaction.memberPermissions!.has(PermissionFlagsBits.Administrator)) {
       const guildId = interaction.guild!.id
       const selectedChannel = interaction.options.getChannel('channel')
       const channelId = selectedChannel!.id
