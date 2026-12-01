@@ -56,7 +56,7 @@ export default async function main() {
           try {
             const textChannel = bot.channels.cache.get(channelId) as TextChannel
             await textChannel.send(`👋 Hello everybody! I'll be sharing latest jobs in this channel!`)
-            await GuildModel.updateOne({ id: guildId }, { channelId }, { new: true, upsert: true })
+            await GuildModel.updateOne({ id: guildId }, { channelId }, { upsert: true })
             message.reply(`✅ I'll now be sharing latest jobs in <#${channelId}> only.`)
           } catch (err) {
             Sentry.captureException(err);
