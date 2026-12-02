@@ -5,12 +5,11 @@ import GuildModel from './models/Guild'
 import { HelpMessage } from './commands/help'
 import PromoteNewJob from './components/promoteNewJob'
 import GetDefaultChannel from './components/getDefaultChannel'
-import WelcomeMessage from './components/formatting/welcome'
+import onboardGuild from './components/onboardGuild'
 import notifyWebhook from './components/notifyWebhook'
 import guildsTable from './components/guildsTable'
 import badgeN from './components/badgen'
 import AttachCommandHandler from './commands/index';
-import DMAdmin from './components/dmAdminThatBotIsNotWellConfigured';
 import registerGlobalCommands from './components/registerCommands';
 import { migrateLegacyGuildCommands, migrateLegacyGuildCommandsForGuild } from './components/migrateLegacyGuildCommands';
 
@@ -125,15 +124,11 @@ export default async function main() {
           console.error(`Guild command migration failed after guild create: guild=${guild.id}`, err);
         });
       }
-      await notifyWebhook(guild)
-      const defaultChannel = await GetDefaultChannel(guild)
-      if (defaultChannel) {
-        await defaultChannel?.send(WelcomeMessage(guild))
-        console.log(`Welcome message sent: ${guild.name} (${guild.memberCount})`)
-      } else {
-        await DMAdmin(bot, guild)
-        console.warn(`No default channel found: ${guild.name} (${guild.id}), members=${guild.memberCount}`)
-      }
+      await notifyWebhook(guild).catch(err => {
+        console.error(`New-server webhook failed: guild=${guild.id}`, err);
+        Sentry.captureException(err);
+      });
+      await onboardGuild(bot, guild)
     })
     bot.on('guildDelete', (guild: Guild) => {
       console.log(`Guild deleted: id=${guild.id} available=${guild.available}${guild.name ? ` name=${guild.name}` : ''}`);

@@ -5,7 +5,7 @@ import GuildModel from '../models/Guild'
 import FormatJobMessage from './formatting/job'
 import GetDefaultChannel, { canSendJobMessages, getJobChannels } from './getDefaultChannel'
 import { fetchOneById } from './jobsApi'
-import DMAdmin from './dmAdminThatBotIsNotWellConfigured'
+import { DMAdminIfDue } from './dmAdminThatBotIsNotWellConfigured'
 
 async function sendToAvailableChannel(guild: Guild, message: string, configuredChannelId?: string) {
   const attempted = new Set<string>()
@@ -76,7 +76,7 @@ export default async function PromoteNewJob(_job: Job, client: Client) {
         console.warn(
           `Skipping job for ${guild.name} (${guild.id}): no writable text channel after refreshing permissions and trying available channels.`
         )
-        await DMAdmin(client, guild)
+        await DMAdminIfDue(client, guild)
         continue
       }
 

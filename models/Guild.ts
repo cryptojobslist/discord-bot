@@ -10,6 +10,9 @@ const GuildSchema = createSchema(
     guildName: Type.string(),
     guildURL: Type.string(),
     legacyGuildCommandMigration: Type.mixed(),
+    welcomedAt: Type.date(),
+    welcomedVia: Type.string(), // 'channel' | 'owner-dm' | 'none'
+    adminNotifiedAt: Type.date(),
   },
   { timestamps: true, collection: 'guild' }
 )

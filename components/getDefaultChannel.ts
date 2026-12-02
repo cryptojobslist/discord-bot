@@ -12,7 +12,8 @@ export function canSendJobMessages(channel: GuildBasedChannel | null | undefined
 export function getJobChannels(channels: Iterable<GuildBasedChannel | null>): (TextChannel | NewsChannel)[] {
   const priority = (channel: TextChannel | NewsChannel) => {
     if (/job|career|work|opportunit/i.test(channel.name)) return 0
-    if (/general|welcome/i.test(channel.name)) return 1
+    // The server's "system" channel (where Discord posts join messages) is the closest thing to a main channel.
+    if (channel.id === channel.guild.systemChannelId || /general|welcome/i.test(channel.name)) return 1
     return 2
   }
 
