@@ -5,7 +5,7 @@ export const INVITE_URL =
   'https://discord.com/oauth2/authorize?client_id=458880791573954570&permissions=2147485696&scope=bot'
 
 function botRoleName(guild: Guild) {
-  return guild.members.me?.roles.botRole?.name || guild.members.me?.user.username || 'Crypto Jobs List'
+  return guild.members.me?.roles.botRole?.name || guild.members.me?.user.username || 'CryptoJobsList'
 }
 
 function permissionSteps(guild: Guild, heading = '**How to let me post in a channel:**') {
@@ -21,7 +21,7 @@ function permissionSteps(guild: Guild, heading = '**How to let me post in a chan
 /** Posted once, publicly, in the channel the bot picked on join. */
 export default function WelcomeMessage(guild: Guild, channelId: string) {
   return `
-    👋 Hi! I'm the **Crypto Jobs List** bot. I'll share the latest crypto, web3 and blockchain jobs in <#${channelId}>.
+    👋 Hi! I'm the **CryptoJobsList** bot. I'll share the latest crypto, web3 and blockchain jobs in <#${channelId}>.
 
     **Admins — want jobs in a different channel?**
     Run \`/set-channel\` and pick the channel. I'll post only there from then on.
@@ -33,7 +33,7 @@ export default function WelcomeMessage(guild: Guild, channelId: string) {
 /** DMed to the server owner when the bot can't post in any channel. */
 export function WelcomeDM(guild: Guild) {
   return `
-    👋 Thanks for adding the **Crypto Jobs List** bot to **${guild.name}**!
+    👋 Thanks for adding the **CryptoJobsList** bot to **${guild.name}**!
 
     I couldn't find a channel in your server where I'm allowed to post, so job posts are **paused** until you set one up:
 
